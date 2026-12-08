@@ -1,0 +1,44 @@
+# ─────────────────────────────────────────────────────────────
+# 내 비서 (OpenJarvis) 설정 — 클라우드 서버 + Claude + 텔레그램
+# 서버에서 이 파일은 ~/assistant/data/config.toml 로 복사되어 쓰입니다.
+# 비밀 값(API 키, 봇 토큰)은 여기 쓰지 말고 .env 파일에 넣으세요.
+# ─────────────────────────────────────────────────────────────
+
+[engine]
+default = "cloud"                      # 서버에 GPU가 없으므로 클라우드 AI 사용
+
+[intelligence]
+# ⚠️ 실제 사용할 모델은 .env 의 CLAUDE_MODEL 로 정합니다 (docker-compose 가 --model 로 넘김).
+#    OpenJarvis(4138ca7)는 설정 파일의 모델이 자기 목록에 없으면 경고만 남기고
+#    옛 모델(claude-sonnet-4-20250514)로 바꿔 쓰기 때문에, 서버 시작 옵션으로 고정합니다.
+default_model = "claude-sonnet-5-5"
+temperature = 0.7
+
+[agent]
+default_agent = "orchestrator"         # 도구(기억, 검색, 날씨)를 스스로 골라 쓰는 비서
+max_turns = 8
+context_from_memory = true             # 대화 전에 저장된 기억을 꺼내 참고
+
+[tools]
+enabled = "memory_store,memory_search,memory_retrieve,user_profile_manage,web_search,get_weather,think,calculator"
+
+[tools.storage]
+default_backend = "sqlite"             # 기억 저장소 (서버 디스크에 영구 저장)
+
+[channel]
+enabled = true
+default_channel = "telegram"
+default_agent = "orchestrator"
+
+[channel.telegram]
+# bot_token 은 .env 의 TELEGRAM_BOT_TOKEN 으로 넣습니다.
+# ⚠️ 반드시 내 채팅 ID만 허용하세요. 비워두면 봇을 찾은 누구나 내 AI 요금으로 대화할 수 있습니다.
+allowed_chat_ids = "__MY_TELEGRAM_CHAT_ID__"
+parse_mode = "Markdown"
+
+[server]
+host = "0.0.0.0"                       # 컨테이너 내부용. 외부 포트는 열지 않습니다(docker-compose 참고).
+port = 8000
+
+[analytics]
+enabled = false                        # 사용 통계 외부 전송 끔

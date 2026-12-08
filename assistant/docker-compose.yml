@@ -1,0 +1,27 @@
+services:
+  assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: openjarvis-base:4138ca7
+    image: my-assistant:latest
+    container_name: my-assistant
+    # --model 을 직접 넘겨야 최신 Claude 모델이 옛 모델로 바뀌지 않습니다 (config.toml 주석 참고).
+    command: ["serve", "--host", "0.0.0.0", "--port", "8000", "--engine", "cloud", "--model", "${CLAUDE_MODEL:-claude-sonnet-5-5}"]
+    env_file: .env
+    environment:
+      - OPENJARVIS_CONFIG=/home/openjarvis/.openjarvis/config.toml
+    volumes:
+      # 기억·대화·설정이 서버 디스크(./data)에 영구 저장됩니다. 재시작해도 유지.
+      - ./data:/home/openjarvis/.openjarvis
+    # 포트를 서버 밖으로 열지 않습니다. 휴대폰은 텔레그램으로만 대화합니다.
+    # (텔레그램 봇은 서버가 텔레그램에 먼저 접속하는 방식이라 포트 개방이 필요 없음)
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
