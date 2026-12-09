@@ -1,2 +1,5 @@
 assistant/.env
 assistant/data/
+briefing/.env
+briefing/data/
+__pycache__/

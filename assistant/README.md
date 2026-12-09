@@ -1,5 +1,7 @@
 # 내 비서 — 설치 가이드
 
+> ⏸️ **보류됨 (2026-12-09)** — 텔레그램을 쓰지 않고, WhatsApp·LINE 연결은 현재 OpenJarvis 버전에서 답장이 동작하지 않아 보류했습니다. 대신 [`../briefing/`](../briefing/README.md) (카카오톡 아침 브리핑)으로 진행합니다.
+
 휴대폰 **텔레그램**으로 대화하는 나만의 AI 비서입니다.
 **Oracle Cloud 무료 서버**에서 24시간 돌아가고, 두뇌는 **Claude**를 씁니다.
 엔진은 오픈소스 [OpenJarvis](https://github.com/open-jarvis/OpenJarvis)입니다 (Apache 2.0).
