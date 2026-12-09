@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>채인지 — 오늘의 색 조합</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">AI CODI</p>
+      <h1 class="logo">채인지</h1>
+      <p class="tagline">스타일만 고르면,<br>오늘 입을 색 조합을 골라 줄게요.</p>
+    </header>
+
+    <section aria-labelledby="pick-title">
+      <h2 id="pick-title" class="section-title">1. 스타일 고르기</h2>
+      <div id="style-grid" class="style-grid"></div>
+    </section>
+
+    <button id="recommend-btn" class="cta" type="button" disabled>스타일을 먼저 골라 주세요</button>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <h2 class="section-title">2. 추천 색 조합</h2>
+      <table class="combo-table">
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">상의</th><th scope="col">하의</th><th scope="col">신발</th></tr>
+        </thead>
+        <tbody id="combo-body"></tbody>
+      </table>
+      <p class="note">지금은 미리 정해 둔 예시 조합이에요. AI 추천은 다음 단계에서 연결해요.</p>
+    </section>
+  </main>
+
+  <script src="palettes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
